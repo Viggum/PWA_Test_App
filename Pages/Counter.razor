@@ -1,4 +1,6 @@
 ﻿@page "/counter"
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
 
 <PageTitle>Counter</PageTitle>
 
@@ -8,11 +10,34 @@
 
 <button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
 
+<button class="btn btn-danger" @onclick="ResetCount">Reset</button>
+
 @code {
     private int currentCount = 0;
+    private const string StorageKey = "PWA_Test_App.counter";
 
-    private void IncrementCount()
+    protected override async Task OnInitializedAsync()
+    {
+        string? savedCount = await JS.InvokeAsync<string?>(
+            "localStorage.getItem", StorageKey);
+
+        int.TryParse(savedCount, out currentCount);
+    }
+
+    private async Task IncrementCount()
     {
         currentCount++;
+
+        await JS.InvokeVoidAsync(
+            "localStorage.setItem", StorageKey,
+            currentCount.ToString());
+    }
+
+    private async Task ResetCount()
+    {
+        await JS.InvokeVoidAsync(
+            "localStorage.removeItem", StorageKey);
+
+        currentCount = 0;
     }
 }
