@@ -33,11 +33,11 @@ jobs:
 
       - name: Set base href
         run: |
-          sed -i 's|<base href="/" />|<base href="/PWA_Test_App/" />|' PWA_Test_App/wwwroot/index.html
-          sed -i 's|const base = "/";|const base = "/PWA_Test_App/";|' PWA_Test_App/wwwroot/service-worker.published.js
+          sed -i 's|<base href="/" />|<base href="/PWA_Test_App/" />|' wwwroot/index.html
+          sed -i 's|const base = "/";|const base = "/PWA_Test_App/";|' wwwroot/service-worker.published.js
 
       - name: Publish
-        run: dotnet publish PWA_Test_App/PWA_Test_App.csproj -c Release -o release
+        run: dotnet publish PWA_Test_App.csproj -c Release -o release
 
       - name: Upload
         uses: actions/upload-pages-artifact@v4
