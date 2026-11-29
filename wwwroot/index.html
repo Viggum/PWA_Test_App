@@ -32,7 +32,11 @@
         <span class="dismiss">🗙</span>
     </div>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
-    <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
+    <button id="update-button" hidden>
+        Päivitä sovellus
+    </button>
+
+    <script src="js/pwa-update.js"></script>
 </body>
 
 </html>
